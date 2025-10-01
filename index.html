@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conceptos Básicos de CSS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .menu-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 15px;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 250px;
+            height: 100vh;
+            z-index: 1000;
+            display: none;
+            overflow-y: auto;
+        }
+
+        .menu-container.show {
+            display: block;
+        }
+
+        .menu-title {
+            text-align: center;
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .menu-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .menu-item {
+            background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 8px;
+            padding: 12px 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .menu-item.active {
+            background: linear-gradient(45deg, #4facfe 0%, #00f2fe 100%);
+            transform: scale(1.05);
+        }
+
+        .menu-item span {
+            color: white;
+            font-weight: bold;
+            font-size: 0.9em;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .menu-item:nth-child(even) {
+            background: linear-gradient(45deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .menu-item:nth-child(3n) {
+            background: linear-gradient(45deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .menu-item:nth-child(4n) {
+            background: linear-gradient(45deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .menu-item:nth-child(5n) {
+            background: linear-gradient(45deg, #a8edea 0%, #fed6e3 100%);
+        }
+
+        .content-container {
+            margin-left: 0;
+            padding: 20px;
+            width: 100%;
+        }
+
+        .content-container.with-menu {
+            margin-left: 250px;
+        }
+
+        .welcome-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            color: white;
+        }
+
+        .welcome-screen h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .welcome-screen p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .start-button {
+            background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .start-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .content-area {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            min-height: calc(100vh - 40px);
+            overflow-y: auto;
+        }
+
+        .back-button {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: background 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: #5a6268;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .menu-container {
+                width: 200px;
+            }
+            
+            .content-container.with-menu {
+                margin-left: 200px;
+            }
+            
+            .welcome-screen h1 {
+                font-size: 2em;
+            }
+            
+            .menu-item span {
+                font-size: 0.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Pantalla de bienvenida -->
+    <div id="welcomeScreen" class="welcome-screen">
+        <h1>Conceptos Básicos de CSS</h1>
+        <p>Selecciona un tema para comenzar a aprender</p>
+        <button class="start-button" onclick="showMenu()">Ver Temas</button>
+    </div>
+
+    <!-- Menú fijo -->
+    <div id="menuContainer" class="menu-container">
+        <h2 class="menu-title">Menú de Navegación</h2>
+        <div class="menu-grid">
+            <div class="menu-item" onclick="loadContent('01.html', this)">
+                <span>1. Selectores Básicos</span>
+            </div>
+            <div class="menu-item" onclick="loadContent('02.html', this)">
+                <span>2. Colores</span>
+            </div>
+            <div class="menu-item" onclick="loadContent('03.html', this)">
+                <span>3. Propiedades y Valores</span>
+            </div>
+            <div class="menu-item" onclick="loadContent('04.html', this)">
+                <span>4. Unidades de Medida</span>
+            </div>
+            <div class="menu-item" onclick="loadContent('05.html', this)">
+                <span>5. Clases y ID</span>
+            </div>
+            <div class="menu-item" onclick="loadContent('06.html', this)">
+                <span>6. Tipografía</span>
+            </div>
+            <div class="menu-item" onclick="loadContent('07.html', this)">
+                <span>7. Fondos</span>
+            </div>
+            <div class="menu-item" onclick="loadContent('08.html', this)">
+                <span>8. Box Model</span>
+            </div>
+            <div class="menu-item" onclick="loadContent('09.html', this)">
+                <span>9. Bordes</span>
+            </div>
+            <div class="menu-item" onclick="loadContent('10.html', this)">
+                <span>10. Display</span>
+            </div>
+            <div class="menu-item" onclick="loadContent('11.html', this)">
+                <span>11. Flex Box</span>
+            </div>
+            <div class="menu-item" onclick="loadContent('12.html', this)">
+                <span>12. Grid</span>
+            </div>
+            <div class="menu-item" onclick="loadContent('13.html', this)">
+                <span>13. Sombras</span>
+            </div>
+            <div class="menu-item" onclick="loadContent('14.html', this)">
+                <span>14. Animaciones</span>
+            </div>
+            <div class="menu-item" onclick="loadContent('15.html', this)">
+                <span>15. Gradientes</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Área de contenido -->
+    <div id="contentContainer" class="content-container">
+        <div id="contentArea" class="content-area">
+            <div class="loading">
+                <h3>Selecciona un tema del menú para comenzar</h3>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showMenu() {
+            document.getElementById('welcomeScreen').style.display = 'none';
+            document.getElementById('menuContainer').classList.add('show');
+            document.getElementById('contentContainer').classList.add('with-menu');
+        }
+
+        function loadContent(fileName, element) {
+            // Remover clase active de todos los elementos del menú
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Agregar clase active al elemento clickeado
+            element.classList.add('active');
+            
+            // Mostrar loading
+            document.getElementById('contentArea').innerHTML = '<div class="loading"><h3>Cargando contenido...</h3></div>';
+            
+            // Cargar contenido del archivo
+            fetch(fileName)
+                .then(response => response.text())
+                .then(data => {
+                    // Extraer el contenido completo incluyendo estilos CSS
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(data, 'text/html');
+                    
+                    // Obtener los estilos CSS del head
+                    const styles = doc.querySelectorAll('style');
+                    let cssContent = '';
+                    styles.forEach(style => {
+                        cssContent += style.innerHTML + '\n';
+                    });
+                    
+                    // Obtener el contenido del body
+                    const bodyContent = doc.body.innerHTML;
+                    
+                    // Remover el enlace de "Volver al menú" si existe
+                    const tempDiv = document.createElement('div');
+                    tempDiv.innerHTML = bodyContent;
+                    const backLink = tempDiv.querySelector('a[href="index.html"]');
+                    if (backLink && backLink.parentElement) {
+                        backLink.parentElement.remove();
+                    }
+                    
+                    // Crear un contenedor con estilos CSS incluidos
+                    const contentWithStyles = `
+                        <style>
+                            ${cssContent}
+                        </style>
+                        <div class="html-content">
+                            ${tempDiv.innerHTML}
+                        </div>
+                    `;
+                    
+                    // Mostrar el contenido con estilos
+                    document.getElementById('contentArea').innerHTML = contentWithStyles;
+                })
+                .catch(error => {
+                    console.error('Error cargando el archivo:', error);
+                    document.getElementById('contentArea').innerHTML = `
+                        <div class="loading">
+                            <h3>Error al cargar el contenido</h3>
+                            <p>No se pudo cargar el archivo ${fileName}</p>
+                        </div>
+                    `;
+                });
+        }
+
+        // Mostrar menú automáticamente si hay un hash en la URL
+        window.addEventListener('load', function() {
+            const hash = window.location.hash;
+            if (hash) {
+                const fileName = hash.substring(1) + '.html';
+                showMenu();
+                // Buscar el elemento del menú correspondiente y cargar el contenido
+                const menuItems = document.querySelectorAll('.menu-item');
+                menuItems.forEach(item => {
+                    if (item.onclick.toString().includes(fileName)) {
+                        loadContent(fileName, item);
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

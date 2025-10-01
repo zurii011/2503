@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>1. Selectores básicos</title>
+  <style>
+    /* Selector universal */
+    * {
+      font-family: Arial, sans-serif;
+    }
+
+    /* Selector de etiqueta */
+    p {
+      color: red;
+    }
+
+    /* Selector de agrupación */
+    h1, h2 {
+      text-align: center;
+      color: blue;
+    }
+
+    /* Selector descendente */
+    div p {
+      background-color: lightyellow;
+    }
+
+    /* Selector hijo directo */
+    div > span {
+      color: purple;
+      font-weight: bold;
+    }
+
+    /* Selector de hermanos adyacentes */
+    h3 + p {
+      color: orange;
+    }
+
+    /* Selector de hermanos generales */
+    h3 ~ ul {
+      background-color: lightcyan;
+    }
+  </style>
+</head>
+<body>
+  <h1>Selectores básicos en CSS</h1>
+  <p>Los selectores permiten indicar a qué elementos HTML se les aplicará un estilo.</p>
+
+  <h2>Tipos principales:</h2>
+  <ul>
+    <li><b>Universal (*)</b>: afecta a todos los elementos.</li>
+    <li><b>Etiqueta (p, h1, div)</b>: aplica a todas las etiquetas del mismo tipo.</li>
+    <li><b>Agrupación (h1, p)</b>: aplica un mismo estilo a varios elementos.</li>
+    <li><b>Descendiente (div p)</b>: aplica a un elemento dentro de otro.</li>
+    <li><b>Hijo directo (div > span)</b>: aplica a un hijo inmediato.</li>
+    <li><b>Hermano adyacente (h3 + p)</b>: aplica al primer elemento que sigue.</li>
+    <li><b>Hermano general (h3 ~ ul)</b>: aplica a todos los elementos que siguen.</li>
+  </ul>
+
+  <h2>Ejemplo de código:</h2>
+  <pre>
+  * { font-family: Arial; }
+  p { color: red; }
+  h1, h2 { text-align: center; color: blue; }
+  div p { background-color: lightyellow; }
+  div > span { color: purple; font-weight: bold; }
+  h3 + p { color: orange; }
+  h3 ~ ul { background-color: lightcyan; }
+  </pre>
+
+  <h2>Resultado real:</h2>
+  <p>Este párrafo está en rojo.</p>
+  <h1>Este título está azul y centrado.</h1>
+  <h2>Este subtítulo también.</h2>
+
+  <div>
+    <p>Párrafo dentro de un div (con fondo amarillo).</p>
+    <span>Span hijo directo (en morado y negrita).</span>
+  </div>
+
+  <h3>Un título h3</h3>
+  <p>Este párrafo está en naranja por ser hermano adyacente.</p>
+  <ul>
+    <li>Esta lista es hermano general de h3 (con fondo celeste).</li>
+    <li>Y todos sus ítems también.</li>
+  </ul>
+
+  <p><a href="index.html">⬅ Volver al menú</a></p>
+</body>
+</html>

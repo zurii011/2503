@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>11. Flexbox</title>
+</head>
+<body>
+  <h1>Flexbox en CSS</h1>
+  <p>Flexbox es un sistema de diseño unidimensional que organiza elementos en filas o columnas.</p>
+
+  <ul>
+    <li><b>display: flex;</b> activa Flexbox en un contenedor.</li>
+    <li><b>justify-content:</b> alinea horizontalmente (start, center, space-between).</li>
+    <li><b>align-items:</b> alinea verticalmente (start, center, stretch).</li>
+    <li><b>flex-direction:</b> organiza en filas (<code>row</code>) o columnas (<code>column</code>).</li>
+  </ul>
+
+  <h2>Ejemplo:</h2>
+  <pre>
+  .contenedor {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+  }
+  .caja {
+    width: 80px;
+    height: 80px;
+    background: lightblue;
+  }
+  </pre>
+
+  <h2>Resultado:</h2>
+  <div style="display:flex; justify-content:space-around; align-items:center; border:1px solid black; padding:10px;">
+    <div style="width:80px; height:80px; background:lightblue;">1</div>
+    <div style="width:80px; height:80px; background:lightgreen;">2</div>
+    <div style="width:80px; height:80px; background:lightcoral;">3</div>
+  </div>
+
+  <p><a href="index.html">⬅ Volver al menú</a></p>
+</body>
+</html>

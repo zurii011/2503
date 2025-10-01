@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>5. Clases e ID</title>
+  <style>
+    /* Clases: se usan con "." y pueden repetirse */
+    .importante {
+      color: green;
+      font-weight: bold;
+    }
+    .nota {
+      font-style: italic;
+      color: blue;
+    }
+    .resaltado {
+      background-color: lightpink;
+      padding: 5px;
+    }
+
+    /* ID: se usan con "#" y deben ser únicos */
+    #principal {
+      border: 2px solid black;
+      background-color: lightyellow;
+      padding: 10px;
+    }
+    #aviso {
+      color: white;
+      background-color: red;
+      padding: 5px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>Clases e ID en CSS</h1>
+  <p>En CSS podemos identificar elementos con <b>clases</b> o con un <b>ID</b>.</p>
+
+  <h2>Diferencias:</h2>
+  <ul>
+    <li><b>Clases</b> (<code>.clase</code>): se pueden usar en varios elementos.</li>
+    <li><b>ID</b> (<code>#id</code>): debe ser único en la página.</li>
+    <li>Un mismo elemento puede tener varias clases.</li>
+    <li>Un ID tiene más prioridad que una clase.</li>
+  </ul>
+
+  <h2>Ejemplo de código:</h2>
+  <pre>
+  .importante { color: green; font-weight: bold; }
+  .nota { font-style: italic; color: blue; }
+  .resaltado { background-color: lightpink; padding: 5px; }
+
+  #principal { border: 2px solid black; background: lightyellow; padding: 10px; }
+  #aviso { color: white; background: red; text-align: center; }
+  </pre>
+
+  <h2>Resultado real:</h2>
+  <p class="importante">Este párrafo usa la clase <code>.importante</code>.</p>
+  <p class="nota">Este párrafo usa la clase <code>.nota</code>.</p>
+  <p class="resaltado">Este párrafo usa la clase <code>.resaltado</code>.</p>
+
+  <div id="principal">
+    <p>Este div tiene el ID <code>#principal</code>.</p>
+    <p class="nota importante">Este párrafo combina 2 clases.</p>
+  </div>
+
+  <div id="aviso">Este es un mensaje de aviso con el ID <code>#aviso</code>.</div>
+
+  <p><a href="index.html">⬅ Volver al menú</a></p>
+</body>
+</html>

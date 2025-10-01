@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>14. Animaciones</title>
+  <style>
+    @keyframes mover {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(100px); }
+      100% { transform: translateX(0); }
+    }
+    .animada {
+      width: 100px;
+      height: 100px;
+      background: coral;
+      animation: mover 2s infinite;
+    }
+  </style>
+</head>
+<body>
+  <h1>Animaciones en CSS</h1>
+  <p>Las animaciones permiten crear efectos visuales dinámicos:</p>
+
+  <ul>
+    <li><b>@keyframes:</b> define los pasos de la animación.</li>
+    <li><b>animation-name:</b> asigna la animación.</li>
+    <li><b>animation-duration:</b> duración de un ciclo.</li>
+    <li><b>animation-iteration-count:</b> número de repeticiones (infinite para bucle).</li>
+  </ul>
+
+  <h2>Ejemplo:</h2>
+  <pre>
+  @keyframes mover {
+    0% { transform: translateX(0); }
+    50% { transform: translateX(100px); }
+    100% { transform: translateX(0); }
+  }
+  .animada {
+    animation: mover 2s infinite;
+  }
+  </pre>
+
+  <h2>Resultado:</h2>
+  <div class="animada"></div>
+
+  <p><a href="index.html">⬅ Volver al menú</a></p>
+</body>
+</html>

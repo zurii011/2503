@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>12. Grid</title>
+</head>
+<body>
+  <h1>Grid en CSS</h1>
+  <p>Grid es un sistema de diseño bidimensional que permite organizar elementos en filas y columnas.</p>
+
+  <ul>
+    <li><b>display: grid;</b> activa el sistema grid.</li>
+    <li><b>grid-template-columns:</b> define el número y tamaño de columnas.</li>
+    <li><b>grid-template-rows:</b> define filas.</li>
+    <li><b>gap:</b> espacio entre filas y columnas.</li>
+  </ul>
+
+  <h2>Ejemplo:</h2>
+  <pre>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .item {
+    background: lightblue;
+    padding: 20px;
+    text-align: center;
+  }
+  </pre>
+
+  <h2>Resultado:</h2>
+  <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px;">
+    <div style="background:lightblue; padding:20px; text-align:center;">1</div>
+    <div style="background:lightgreen; padding:20px; text-align:center;">2</div>
+    <div style="background:lightcoral; padding:20px; text-align:center;">3</div>
+    <div style="background:lightpink; padding:20px; text-align:center;">4</div>
+    <div style="background:lightyellow; padding:20px; text-align:center;">5</div>
+    <div style="background:lightgray; padding:20px; text-align:center;">6</div>
+  </div>
+
+  <p><a href="index.html">⬅ Volver al menú</a></p>
+</body>
+</html>

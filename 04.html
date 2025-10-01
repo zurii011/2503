@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>4. Unidades de medida</title>
+</head>
+<body>
+  <h1>Unidades de medida en CSS</h1>
+  <p>CSS utiliza distintas unidades para definir tamaños:</p>
+
+  <ul>
+    <li><b>px:</b> píxeles, unidad fija.</li>
+    <li><b>%:</b> porcentaje relativo al elemento contenedor.</li>
+    <li><b>em:</b> relativo al tamaño de fuente del elemento padre.</li>
+    <li><b>rem:</b> relativo al tamaño de fuente del <code>html</code>.</li>
+    <li><b>vh / vw:</b> relativo al alto o ancho de la ventana del navegador.</li>
+  </ul>
+
+  <h2>Ejemplo:</h2>
+  <pre>
+  p { font-size: 16px; }
+  .grande { font-size: 2em; }
+  .responsive { width: 50%; }
+  .pantalla { height: 50vh; }
+  </pre>
+
+  <h2>Resultado:</h2>
+  <p style="font-size:16px;">Texto normal en 16px</p>
+  <p class="grande" style="font-size:2em;">Texto más grande (2em)</p>
+  <div style="width:50%; background:lightblue;">Caja al 50% del ancho</div>
+  <div style="height:20vh; background:lightgreen;">Caja con altura 20vh</div>
+
+  <p><a href="index.html">⬅ Volver al menú</a></p>
+</body>
+</html>
